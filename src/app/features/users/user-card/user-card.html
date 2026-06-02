@@ -1,0 +1,9 @@
+<div class="user-card">
+    <div class="user-card__name">{{ user().name }}</div>
+    <div class="user-card__age">{{ user().age }} y/o</div>
+    <div class="user-card__email">{{ user().email }}</div>
+    <div class="user-card__role">{{ user().roleLabel }}</div>
+    <div class="user-card__actions">
+        <button class="user-card__action" (click)="handleEditClick()">Edit</button>
+    </div>
+</div>

@@ -1,0 +1,7 @@
+@if (usersFacade.loading()) {
+    Loading...
+} @else {
+    <app-user-list [users]="usersFacade.users()"
+                   (edit)="editUser($event)">
+    </app-user-list>
+}
