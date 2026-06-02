@@ -1,1 +1,35 @@
-<p>user-form works!</p>
+@if (form()) {
+    <form class="user-form" [formGroup]="form()" (ngSubmit)="submit.emit()">
+        <app-input id="user-name"
+                   type="text"
+                   label="Name"
+                   placeholder="Name"
+                   formControlName="name"
+                   [errorMessages]="userErrorMessages.name">
+        </app-input>
+
+        <app-input id="user-age"
+                   type="number"
+                   label="Age"
+                   placeholder="Age"
+                   formControlName="age"
+                   [errorMessages]="userErrorMessages.age">
+        </app-input>
+
+        <app-input id="user-email"
+                   type="email"
+                   label="Email"
+                   placeholder="Email"
+                   formControlName="email"
+                   [errorMessages]="userErrorMessages.email">
+        </app-input>
+
+        <app-dropdown id="user-role"
+                      type="select"
+                      label="Role"
+                      formControlName="role"
+                      [errorMessages]="userErrorMessages.role"
+                      [options]="userRoleOptions">
+        </app-dropdown>
+    </form>
+}

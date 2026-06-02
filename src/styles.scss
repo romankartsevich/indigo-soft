@@ -5,6 +5,10 @@
 // custom components at https://material.angular.dev/guide/theming
 @use '@angular/material' as mat;
 
+:root {
+    --input-error-color: red;
+}
+
 html {
     height: 100%;
     @include mat.theme(

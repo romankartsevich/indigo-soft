@@ -1,0 +1,21 @@
+import { ChangeDetectionStrategy, Component, forwardRef, input } from '@angular/core';
+import { BaseValueAccessor } from '../base-value-accessor';
+import { FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
+
+@Component({
+    selector: 'app-input',
+    imports: [FormsModule],
+    providers: [
+        {
+            provide: NG_VALUE_ACCESSOR,
+            useExisting: forwardRef(() => Input),
+            multi: true,
+        },
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    templateUrl: './input.html',
+    styleUrl: './input.scss',
+})
+export class Input extends BaseValueAccessor<string | number> {
+    public placeholder = input<string | number>('');
+}

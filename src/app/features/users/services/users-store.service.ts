@@ -1,7 +1,9 @@
 import { Injectable, signal } from '@angular/core';
 import { User, Users } from '../models';
 
-@Injectable()
+@Injectable({
+    providedIn: 'root',
+})
 export class UsersStoreService {
     private readonly _users = signal<Users>([]);
     readonly users = this._users.asReadonly();

@@ -1,0 +1,15 @@
+<div class="input-container" [class.error]="ngControl?.touched && ngControl?.invalid">
+    <label [attr.for]="id()">{{ label() }}</label>
+    <input [id]="id()"
+           [type]="type()"
+           [value]="value()"
+           [placeholder]="placeholder()"
+           (input)="onInput($event)"
+           (blur)="blur()">
+
+    @if (showError) {
+       <div class="error-message">
+           Error: {{ errorMessage }}
+       </div>
+    }
+</div>

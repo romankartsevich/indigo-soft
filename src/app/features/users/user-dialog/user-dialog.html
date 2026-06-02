@@ -1,8 +1,11 @@
-<h2 mat-dialog-title>Update user</h2>
+<h2 mat-dialog-title>Edit user - {{ user.name }}</h2>
 <mat-dialog-content>
-    Place for user form
+    <app-user-form [form]="form" (submit)="submit()"></app-user-form>
 </mat-dialog-content>
 <mat-dialog-actions>
-    <button [mat-dialog-close]="cancel()">Cancel</button>
-    <button cdkFocusInitial>Update</button>
+    @let isUpdating = usersFacadeService.updating();
+
+    <button [mat-dialog-close]="user" [disabled]="isUpdating">Close</button>
+    <button (click)="reset()" [disabled]="isUpdating">Reset</button>
+    <button cdkFocusInitial (click)="submit()" [disabled]="isUpdating">Update</button>
 </mat-dialog-actions>

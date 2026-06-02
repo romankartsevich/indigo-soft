@@ -2,9 +2,11 @@ import { inject, Injectable } from "@angular/core";
 import { UsersApiService } from "./users-api.service";
 import { UsersStoreService } from "./users-store.service";
 import { catchError, EMPTY, finalize, map, Observable, tap } from "rxjs";
-import { User, UserDTO, userRoleLabels, Users } from "../models";
+import { User, UserDTO, UserFormValue, userRoleLabels, Users } from '../models';
 
-@Injectable()
+@Injectable({
+    providedIn: 'root',
+})
 export class UsersFacadeService {
 
     private readonly usersApi = inject(UsersApiService);
@@ -30,10 +32,10 @@ export class UsersFacadeService {
         );
     }
 
-    updateUser(user: User): Observable<UserDTO> {
+    updateUser(userId: User['id'], userFormValue: UserFormValue): Observable<UserDTO> {
         this.usersStore.setUpdating(true);
 
-        return this.usersApi.updateUser(user).pipe(
+        return this.usersApi.updateUser(userId, userFormValue).pipe(
             map(this.convertUserDTOtoUser),
             tap(updatedUser => this.usersStore.updateUser(updatedUser)),
             catchError((error: string) => {

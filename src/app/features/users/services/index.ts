@@ -1,3 +1,3 @@
-export * from './users-facade.service';
-export * from './users-api.service';
-export * from './users-store.service';
+export { UsersFacadeService } from './users-facade.service';
+export { UsersApiService } from './users-api.service';
+export { UsersStoreService } from './users-store.service';
