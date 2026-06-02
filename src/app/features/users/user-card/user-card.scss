@@ -1,0 +1,34 @@
+.user-card {
+	display: flex;
+	flex-direction: row;
+	align-items: baseline;
+	gap: 10px;
+
+	padding: 10px;
+	border: 1px solid #d0c2b2;
+	background-color: antiquewhite;
+	border-radius: 5px;
+
+	&__role {
+		padding: 4px 8px;
+		background-color: #e3cfae;
+		border-radius: 4px;
+	}
+
+	&__actions {
+		display: flex;
+		flex-grow: 1;
+		justify-content: end;
+		gap: 4px;
+	}
+
+	&__action {
+		visibility: hidden;
+	}
+
+	&:hover {
+		.user-card__action {
+			visibility: visible;
+		}
+	}
+}

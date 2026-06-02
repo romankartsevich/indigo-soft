@@ -1,10 +1,11 @@
-import { Component, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { User, Users } from '../models';
 import { UserCard } from '../user-card/user-card';
 
 @Component({
     selector: 'app-user-list',
     imports: [UserCard],
+    changeDetection: ChangeDetectionStrategy.OnPush,
     templateUrl: './user-list.html',
     styleUrl: './user-list.scss',
 })
