@@ -1,13 +1,12 @@
 <div class="input-container" [class.error]="ngControl?.touched && ngControl?.invalid">
-    <label [attr.for]="id()">{{ label() }}</label>
-    <select #input
-            [id]="id()"
+    <label [attr.for]="id()">{{ required ? '* ' : '' }} {{ label() }}</label>
+    <select [id]="id()"
             [attr.type]="type()"
             [ngModel]="value()"
             (blur)="blur()"
-            (input)="onInput($event)">
+            (ngModelChange)="onInput($event)">
         @for (option of options(); track option.value) {
-            <option [value]="option.value">{{ option.label }}</option>
+            <option [ngValue]="option.value">{{ option.label }}</option>
         }
     </select>
 

@@ -1,4 +1,4 @@
-import { ControlValueAccessor, NgControl } from '@angular/forms';
+import { ControlValueAccessor, NgControl, Validators } from '@angular/forms';
 import { Directive, inject, Injector, input, OnInit, signal } from '@angular/core';
 import { getErrorMessage } from '../../utils/error-messages';
 
@@ -11,19 +11,19 @@ export abstract class BaseValueAccessor<T> implements ControlValueAccessor, OnIn
     readonly disabled = signal<boolean>(false);
     readonly errorMessages = input<Record<string, string> | null>(null);
 
-    public touched = signal<boolean>(false);
-
     public ngControl: NgControl | null = null;
     private readonly injector = inject(Injector);
 
-    get showError(): boolean {
-        const control = this.ngControl?.control;
+    get required(): boolean {
+        return !!this.control?.hasValidator?.(Validators.required);
+    }
 
-        return !!(control && control.invalid && (control.touched || control.dirty));
+    get showError(): boolean {
+        return !!(this.control?.invalid && (this.control?.touched || this.control?.dirty));
     }
 
     get errorMessage(): string | null {
-        const errors = this.ngControl?.control?.errors;
+        const errors = this.control?.errors;
         const errorMessages = this.errorMessages();
 
         if (errors && errorMessages) {
@@ -31,6 +31,10 @@ export abstract class BaseValueAccessor<T> implements ControlValueAccessor, OnIn
         }
 
         return null;
+    }
+
+    private get control() {
+        return this.ngControl?.control;
     }
 
     ngOnInit(): void {
@@ -41,11 +45,9 @@ export abstract class BaseValueAccessor<T> implements ControlValueAccessor, OnIn
         this.onTouched();
     }
 
-    onInput(event: Event): void {
-        const newValue = (event.target as HTMLInputElement).value as T;
-
-        this.value.set(newValue);
-        this.onChange(newValue);
+    onInput(value: T): void {
+        this.value.set(value);
+        this.onChange(value);
     }
 
     registerOnChange(fn: (value: T | null) => void): void {

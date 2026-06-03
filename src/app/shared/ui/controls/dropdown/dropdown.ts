@@ -1,5 +1,5 @@
-import { ChangeDetectionStrategy, Component, forwardRef, input, OnInit } from '@angular/core';
-import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { ChangeDetectionStrategy, Component, forwardRef, input } from '@angular/core';
+import { FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { BaseValueAccessor } from '../base-value-accessor';
 
 @Component({
@@ -16,9 +16,6 @@ import { BaseValueAccessor } from '../base-value-accessor';
     templateUrl: './dropdown.html',
     styleUrl: './dropdown.scss',
 })
-export class Dropdown
-    extends BaseValueAccessor<string | number>
-    implements ControlValueAccessor, OnInit
-{
+export class Dropdown extends BaseValueAccessor<string | number> {
     public options = input<Array<{ value: string | number; label: string }>>([]);
 }

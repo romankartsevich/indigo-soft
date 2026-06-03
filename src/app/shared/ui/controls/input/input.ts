@@ -18,4 +18,11 @@ import { FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 })
 export class Input extends BaseValueAccessor<string | number> {
     public placeholder = input<string | number>('');
+
+    override onInput(value: string): void {
+        const convertedValue = this.type() === 'number' ? parseInt(value, 10) : value;
+
+        this.value.set(convertedValue);
+        this.onChange(convertedValue);
+    }
 }

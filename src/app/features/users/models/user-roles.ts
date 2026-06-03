@@ -13,8 +13,8 @@ export const userRoleLabels = {
 } as const;
 
 export const userRoleOptions: { value: UserRole, label: string }[] = [
-    { value: UserRole.Admin, label: userRoleLabels[UserRole.Admin] },
-    { value: UserRole.Customer, label: userRoleLabels[UserRole.Customer] },
     { value: UserRole.Worker, label: userRoleLabels[UserRole.Worker] },
+    { value: UserRole.Customer, label: userRoleLabels[UserRole.Customer] },
     { value: UserRole.Moderator, label: userRoleLabels[UserRole.Moderator] },
+    { value: UserRole.Admin, label: userRoleLabels[UserRole.Admin] },
 ] as const;
