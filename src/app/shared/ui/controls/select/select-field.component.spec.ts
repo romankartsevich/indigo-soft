@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { Input } from "./input";
+import { SelectField } from "./select-field.component";
 
-describe("Input", () => {
-  let component: Input;
-  let fixture: ComponentFixture<Input>;
+describe("Dropdown", () => {
+  let component: SelectField;
+  let fixture: ComponentFixture<SelectField>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Input],
+      imports: [SelectField],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(Input);
+    fixture = TestBed.createComponent(SelectField);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

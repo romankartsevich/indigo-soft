@@ -3,20 +3,20 @@ import { BaseValueAccessor } from '../base-value-accessor';
 import { FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 
 @Component({
-    selector: 'app-input',
+    selector: 'app-input-field',
     imports: [FormsModule],
     providers: [
         {
             provide: NG_VALUE_ACCESSOR,
-            useExisting: forwardRef(() => Input),
+            useExisting: forwardRef(() => InputField),
             multi: true,
         },
     ],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    templateUrl: './input.html',
-    styleUrl: './input.scss',
+    templateUrl: './input-field.component.html',
+    styleUrl: './input-field.component.scss',
 })
-export class Input extends BaseValueAccessor<string | number> {
+export class InputField extends BaseValueAccessor<string | number> {
     public placeholder = input<string | number>('');
 
     override onInput(value: string): void {

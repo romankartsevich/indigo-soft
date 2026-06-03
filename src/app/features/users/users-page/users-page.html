@@ -1,12 +1,12 @@
 @if (usersFacade.loading()) {
     Loading...
 } @else {
-    <app-dropdown id="user-role"
+    <app-select-field id="user-role"
                   type="select"
                   label="Filter by role"
                   [formControl]="filterControl"
                   [options]="filterUserRoles">
-    </app-dropdown>
+    </app-select-field>
     <app-user-list [users]="filteredUsers()" (edit)="editUser($event)">
     </app-user-list>
 }

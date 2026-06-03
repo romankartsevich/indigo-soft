@@ -1,35 +1,35 @@
 @if (form()) {
     <form class="user-form" [formGroup]="form()" (ngSubmit)="submit.emit()">
-        <app-input id="user-name"
+        <app-input-field id="user-name"
                    type="text"
                    label="Name"
                    placeholder="Insert name"
                    formControlName="name"
                    [errorMessages]="userErrorMessages.name">
-        </app-input>
+        </app-input-field>
 
-        <app-input id="user-age"
+        <app-input-field id="user-age"
                    type="number"
                    label="Age"
                    placeholder="insert age"
                    formControlName="age"
                    [errorMessages]="userErrorMessages.age">
-        </app-input>
+        </app-input-field>
 
-        <app-input id="user-email"
+        <app-input-field id="user-email"
                    type="email"
                    label="Email"
                    placeholder="Insert email"
                    formControlName="email"
                    [errorMessages]="userErrorMessages.email">
-        </app-input>
+        </app-input-field>
 
-        <app-dropdown id="user-role"
+        <app-select-field id="user-role"
                       type="select"
                       label="Role"
                       formControlName="role"
                       [errorMessages]="userErrorMessages.role"
                       [options]="userRoleOptions">
-        </app-dropdown>
+        </app-select-field>
     </form>
 }

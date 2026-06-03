@@ -31,7 +31,7 @@ import { DialogWarning } from '../../../shared';
     templateUrl: './user-dialog.html',
     styleUrl: './user-dialog.scss',
 })
-export class UserDialog implements OnInit {
+export class UserDialog {
     protected form!: UserFormGroup;
 
     protected readonly user = inject<User>(MAT_DIALOG_DATA);
@@ -45,7 +45,7 @@ export class UserDialog implements OnInit {
     private readonly matDialogRef = inject(MatDialogRef);
     private readonly userFormFactory = inject(UserFormFactory);
 
-    ngOnInit(): void {
+    constructor() {
         this.createForm(this.user);
         this.initDirtyFormSignal();
     }
@@ -79,7 +79,6 @@ export class UserDialog implements OnInit {
             ),
             {
                 initialValue: false,
-                injector: this.injector,
             },
         );
     }

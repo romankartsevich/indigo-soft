@@ -13,12 +13,12 @@ import { UserList } from '../user-list/user-list';
 import { User, UserRole, userRoleOptions } from '../models';
 import { MatDialog } from '@angular/material/dialog';
 import { UserDialog } from '../user-dialog/user-dialog';
-import { Dropdown, UrlSyncService } from '../../../shared';
+import { SelectField, UrlSyncService } from '../../../shared';
 import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 @Component({
     selector: 'app-users-page',
-    imports: [UserList, Dropdown, ReactiveFormsModule],
+    imports: [UserList, SelectField, ReactiveFormsModule],
     providers: [UrlSyncService],
     changeDetection: ChangeDetectionStrategy.OnPush,
     templateUrl: './users-page.html',
@@ -55,15 +55,11 @@ export class UsersPage implements OnInit {
     }
 
     protected editUser(user: User): void {
-        this.openUserDialog(user);
+        this.matDialog.open(UserDialog, { data: user });
     }
 
     private initUserList(): void {
         this.usersFacade.fetchUsers().pipe(takeUntilDestroyed(this.destroyRef)).subscribe();
-    }
-
-    private openUserDialog(user: User): void {
-        this.matDialog.open(UserDialog, { data: user });
     }
 
     private syncFilterWithQueryParams(): void {
