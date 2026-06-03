@@ -8,6 +8,7 @@ import {
 } from '@angular/core';
 import { User, Users } from '../../types';
 import { NgTemplateOutlet } from '@angular/common';
+import { UserCard } from '../user-card/user-card';
 
 export interface UserCardTemplate {
     $implicit: User;
@@ -16,7 +17,7 @@ export interface UserCardTemplate {
 
 @Component({
     selector: 'app-user-list',
-    imports: [NgTemplateOutlet],
+    imports: [NgTemplateOutlet, UserCard],
     changeDetection: ChangeDetectionStrategy.OnPush,
     templateUrl: './user-list.html',
     styleUrl: './user-list.scss',

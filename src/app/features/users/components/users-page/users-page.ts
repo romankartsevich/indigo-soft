@@ -38,7 +38,8 @@ export class UsersPage implements OnInit {
         ...userRoleOptions,
     ];
     protected readonly usersFacadeService = inject(UsersFacadeService);
-    protected error = signal<string | null>(null);
+    protected readonly error = signal<string | null>(null);
+
     private readonly urlSyncService = inject(UrlSyncService);
     private readonly matDialog = inject(MatDialog);
     private readonly destroyRef = inject(DestroyRef);
@@ -60,19 +61,19 @@ export class UsersPage implements OnInit {
     }
 
     get filterControl(): FormControl {
-        return this.filterGroup.get('role') as FormControl;
+        return this.filterGroup.controls.role;
     }
 
     ngOnInit(): void {
-        this.initUserList();
+        this.loadUsers();
         this.syncFilterWithQueryParams();
     }
 
     protected editUser(user: User): void {
-        this.matDialog.open(UserDialog, { data: user });
+        this.matDialog.open(UserDialog, { data: user, disableClose: true });
     }
 
-    protected initUserList(): void {
+    protected loadUsers(): void {
         this.error.set(null);
         this.usersFacadeService
             .fetchUsers()

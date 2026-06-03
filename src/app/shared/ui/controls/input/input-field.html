@@ -3,7 +3,7 @@
     <input [id]="id()"
            [type]="type()"
            [placeholder]="placeholder()"
-           [value]="value()"
+           [value]="value() ?? ''"
            (input)="onInput($event)"
            (blur)="blur()">
 

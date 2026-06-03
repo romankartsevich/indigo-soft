@@ -1,40 +1,5 @@
-.user-list__container {
+.user-list {
 	display: flex;
 	flex-direction: column;
 	gap: 10px;
-}
-
-.default-user-card {
-	display: flex;
-	flex-direction: row;
-	align-items: baseline;
-	gap: 10px;
-
-	padding: 10px;
-	border: 1px solid #b8d1f3;
-	background-color: #a7afce;
-	border-radius: 5px;
-
-	&__role {
-		padding: 4px 8px;
-		background-color: #6b9bd9;
-		border-radius: 4px;
-	}
-
-	&__actions {
-		display: flex;
-		flex-grow: 1;
-		justify-content: end;
-		gap: 4px;
-	}
-
-	&__action {
-		visibility: hidden;
-	}
-
-	&:hover {
-		.user-card__action {
-			visibility: visible;
-		}
-	}
 }

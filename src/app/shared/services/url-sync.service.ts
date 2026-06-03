@@ -1,6 +1,6 @@
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { debounceTime, map, Observable, tap, zip } from 'rxjs';
+import { debounceTime, map, merge, Observable, tap } from 'rxjs';
 import { inject, Injectable } from '@angular/core';
 
 type ParserMap<T> = {
@@ -12,11 +12,11 @@ export class UrlSyncService {
     private readonly route = inject(ActivatedRoute);
     private readonly router = inject(Router);
 
-    sync<T>(form: FormGroup, parsers?: ParserMap<T>): Observable<[null, null]> {
-        return zip([this.syncQueryParam(form), this.syncForm(form, parsers)]);
+    sync<T>(form: FormGroup, parsers?: ParserMap<T>): Observable<void> {
+        return merge(this.syncQueryParam(form), this.syncForm(form, parsers));
     }
 
-    private syncForm<T>(form: FormGroup, parsers?: ParserMap<T>): Observable<null> {
+    private syncForm<T>(form: FormGroup, parsers?: ParserMap<T>): Observable<void> {
         return this.route.queryParams.pipe(
             tap((params) => {
                 if (parsers) {
@@ -34,11 +34,11 @@ export class UrlSyncService {
                     form.patchValue(params);
                 }
             }),
-            map(() => null),
+            map(() => void 0),
         );
     }
 
-    private syncQueryParam(form: FormGroup): Observable<null> {
+    private syncQueryParam(form: FormGroup): Observable<void> {
         return form.valueChanges.pipe(
             debounceTime(100),
             tap((value) => {
@@ -49,7 +49,7 @@ export class UrlSyncService {
                     queryParamsHandling: 'merge',
                 });
             }),
-            map(() => null),
+            map(() => void 0),
         );
     }
 }
