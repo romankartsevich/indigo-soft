@@ -37,9 +37,10 @@ export class UsersPage implements OnInit {
         { value: null, label: 'All' },
         ...userRoleOptions,
     ];
-    protected readonly usersFacadeService = inject(UsersFacadeService);
     protected readonly error = signal<string | null>(null);
+    protected readonly loading: Signal<boolean>;
 
+    private readonly usersFacadeService = inject(UsersFacadeService);
     private readonly urlSyncService = inject(UrlSyncService);
     private readonly matDialog = inject(MatDialog);
     private readonly destroyRef = inject(DestroyRef);
@@ -55,6 +56,7 @@ export class UsersPage implements OnInit {
     constructor() {
         this.filterGroup = this.fb.group<UserFilter>({ role: null });
 
+        this.loading = this.usersFacadeService.loading;
         this.userFilter = toSignal(this.filterGroup.valueChanges, {
             initialValue: this.filterGroup.getRawValue() as UserFilter,
         });

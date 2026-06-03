@@ -1,4 +1,4 @@
-@if (usersFacadeService.loading()) {
+@if (loading()) {
     Loading...
 } @else if (error()) {
     <div class="error">{{ error() }}</div>

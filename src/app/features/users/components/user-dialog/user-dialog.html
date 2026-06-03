@@ -9,7 +9,7 @@
     }
 </mat-dialog-content>
 <mat-dialog-actions>
-    @let isUpdating = usersFacadeService.updating();
+    @let isUpdating = updating();
 
     <button class="close-button" [disabled]="isUpdating" (click)="close()">Cancel</button>
     <button [disabled]="isUpdating || !isDirtyForm() || form.invalid" (click)="submit()">Save</button>

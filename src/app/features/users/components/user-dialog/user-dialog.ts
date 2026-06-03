@@ -34,11 +34,12 @@ export class UserDialog {
     protected form!: UserFormGroup;
 
     protected readonly user = inject<User>(MAT_DIALOG_DATA);
-    protected readonly usersFacadeService = inject(UsersFacadeService);
+    protected readonly updating: Signal<boolean>;
 
     protected isDirtyForm!: Signal<boolean>;
-    protected error = signal<string | null>(null);
+    protected readonly error = signal<string | null>(null);
 
+    private readonly usersFacadeService = inject(UsersFacadeService);
     private readonly destroyRef = inject(DestroyRef);
     private readonly matDialog = inject(MatDialog);
     private readonly matDialogRef = inject(MatDialogRef);
@@ -47,6 +48,7 @@ export class UserDialog {
     constructor() {
         this.createForm(this.user);
         this.initDirtyFormSignal();
+        this.updating = this.usersFacadeService.updating;
     }
 
     protected submit(): void {

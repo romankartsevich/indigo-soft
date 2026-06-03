@@ -2,6 +2,7 @@
     <label [attr.for]="id()">{{ required ? '* ' : '' }} {{ label() }}</label>
     <select [id]="id()"
             [value]="value() ?? ''"
+            [disabled]="disabled()"
             (blur)="blur()"
             (input)="onInput($event)">
         @for (option of options(); track option.value) {
