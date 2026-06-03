@@ -2,6 +2,7 @@
     Loading...
 } @else if (error()) {
     <div class="error">{{ error() }}</div>
+    <button (click)="initUserList()">Retry</button>
 } @else {
     <app-select-field id="user-role"
                       type="select"

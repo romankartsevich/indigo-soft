@@ -21,8 +21,8 @@ export class UsersFacadeService {
 
         return this.usersApi.getUsers().pipe(
             map((usersDto) => usersDto.map((user) => this.mapFromDTO(user))),
-            finalize(() => this.usersStore.setLoading(false)),
             tap((users) => this.usersStore.setUsers(users)),
+            finalize(() => this.usersStore.setLoading(false)),
         );
     }
 

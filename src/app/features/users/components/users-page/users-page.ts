@@ -42,9 +42,9 @@ export class UsersPage implements OnInit {
     private readonly userFilter: Signal<{ role: UserRole | null }>;
     protected readonly filteredUsers = computed(() => {
         const users = this.usersFacadeService.users();
-        const userRoleFilter = this.userFilter().role;
+        const { role } = this.userFilter();
 
-        return users.filter(({ role }) => userRoleFilter === null || role === userRoleFilter);
+        return users.filter((user) => role === null || user.role === role);
     });
 
     constructor() {
@@ -65,7 +65,7 @@ export class UsersPage implements OnInit {
         this.matDialog.open(UserDialog, { data: user });
     }
 
-    private initUserList(): void {
+    protected initUserList(): void {
         this.error.set(null);
         this.usersFacadeService
             .fetchUsers()
