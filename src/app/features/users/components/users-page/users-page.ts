@@ -7,13 +7,13 @@ import {
     OnInit,
     Signal,
 } from '@angular/core';
-import { UsersFacadeService } from '../services';
+import { UsersFacadeService } from '../../services';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { UserList } from '../user-list/user-list';
-import { User, UserRole, userRoleOptions } from '../models';
+import { User, UserRole, userRoleOptions } from '../../models';
 import { MatDialog } from '@angular/material/dialog';
 import { UserDialog } from '../user-dialog/user-dialog';
-import { SelectField, UrlSyncService } from '../../../shared';
+import { SelectField, UrlSyncService } from '../../../../shared';
 import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { UserCard } from '../user-card/user-card';
 
