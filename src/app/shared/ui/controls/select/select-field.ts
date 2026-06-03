@@ -1,11 +1,10 @@
 import { ChangeDetectionStrategy, Component, forwardRef, input } from '@angular/core';
-import { FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { BaseValueAccessor } from '../base-value-accessor';
 import { SelectOption } from '../../../types/control.type';
 
 @Component({
     selector: 'app-select-field',
-    imports: [FormsModule],
     providers: [
         {
             provide: NG_VALUE_ACCESSOR,

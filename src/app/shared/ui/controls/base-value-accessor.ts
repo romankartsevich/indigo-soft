@@ -41,15 +41,6 @@ export abstract class BaseValueAccessor<T> implements ControlValueAccessor, OnIn
         this.ngControl = this.injector.get(NgControl, null, { self: true });
     }
 
-    blur(): void {
-        this.onTouched();
-    }
-
-    onInput(value: T): void {
-        this.value.set(value);
-        this.onChange(value);
-    }
-
     registerOnChange(fn: (value: T | null) => void): void {
         this.onChange = fn;
     }
@@ -64,6 +55,18 @@ export abstract class BaseValueAccessor<T> implements ControlValueAccessor, OnIn
 
     setDisabledState(isDisabled: boolean): void {
         this.disabled.set(isDisabled);
+    }
+
+    blur(): void {
+        this.onTouched();
+    }
+
+    onInput(event: Event): void {
+        const value = (event.target as HTMLInputElement).value;
+        const convertedValue = this.type() === 'number' ? Number(value) : value;
+
+        this.value.set(convertedValue as T);
+        this.onChange(convertedValue as T);
     }
 
     protected onChange: (value: T | null) => void = () => {};
