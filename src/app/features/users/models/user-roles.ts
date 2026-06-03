@@ -1,20 +1,17 @@
 export enum UserRole {
     Admin,
     Moderator,
-    Customer,
-    Worker
+    User,
 }
 
 export const userRoleLabels = {
-    [UserRole.Admin]: "Admin",
-    [UserRole.Moderator]: "Moderator",
-    [UserRole.Customer]: "Customer",
-    [UserRole.Worker]: "Worker"
+    [UserRole.Admin]: 'Admin',
+    [UserRole.Moderator]: 'Moderator',
+    [UserRole.User]: 'User',
 } as const;
 
-export const userRoleOptions: { value: UserRole, label: string }[] = [
-    { value: UserRole.Worker, label: userRoleLabels[UserRole.Worker] },
-    { value: UserRole.Customer, label: userRoleLabels[UserRole.Customer] },
+export const userRoleOptions: { value: UserRole; label: string }[] = [
     { value: UserRole.Moderator, label: userRoleLabels[UserRole.Moderator] },
     { value: UserRole.Admin, label: userRoleLabels[UserRole.Admin] },
+    { value: UserRole.User, label: userRoleLabels[UserRole.User] },
 ] as const;

@@ -25,7 +25,7 @@ export class UserFormFactory {
             name: '',
             email: '',
             age: UserValidators.MIN_AGE,
-            role: UserRole.Worker,
+            role: UserRole.User,
         };
     }
 

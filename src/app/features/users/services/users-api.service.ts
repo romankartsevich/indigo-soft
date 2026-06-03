@@ -1,52 +1,27 @@
-import { Injectable } from '@angular/core';
-import { User, UserDTO, UserFormValue, UserRole, UsersDTO } from '../models';
-import { delay, Observable, of } from 'rxjs';
+import { inject, Injectable } from '@angular/core';
+import { User, UserDTO, UserFormValue, UsersDTO } from '../models';
+import { map, Observable } from 'rxjs';
+import { environment } from '../../../../environments/environment';
+import { HttpClient } from '@angular/common/http';
+import { UserDTOUpdate } from '../models';
 
 @Injectable({
     providedIn: 'root',
 })
 export class UsersApiService {
+    private readonly http = inject(HttpClient);
+
+    private readonly API_URL = environment.api.users;
+
     getUsers(): Observable<UsersDTO> {
-        return this.delayEmulator(
-            of([
-                {
-                    id: crypto.randomUUID(),
-                    name: 'Name1',
-                    email: 'test1@mail.com',
-                    age: 18,
-                    role: UserRole.Customer,
-                },
-                {
-                    id: crypto.randomUUID(),
-                    name: 'Name2',
-                    email: 'test2@mail.com',
-                    age: 19,
-                    role: UserRole.Admin,
-                },
-                {
-                    id: crypto.randomUUID(),
-                    name: 'Name3',
-                    email: 'test3@mail.com',
-                    age: 20,
-                    role: UserRole.Worker,
-                },
-                {
-                    id: crypto.randomUUID(),
-                    name: 'Name4',
-                    email: 'test4@mail.com',
-                    age: 21,
-                    role: UserRole.Moderator,
-                },
-            ]),
-        );
+        return this.http
+            .get<{
+                users: UsersDTO;
+            }>(`${this.API_URL}?limit=100&select=firstName,lastName,age,email,role`)
+            .pipe(map(({ users }) => users));
     }
 
-    // mock
-    updateUser(userId: User['id'], user: UserFormValue): Observable<UserDTO> {
-        return this.delayEmulator<UserDTO>(of({ id: userId, ...user }));
-    }
-
-    private delayEmulator<T>(observable: Observable<T>): Observable<T> {
-        return observable.pipe(delay(1500));
+    updateUser(userId: User['id'], user: UserDTOUpdate): Observable<UserDTO> {
+        return this.http.put<UserDTO>(`${this.API_URL}/${userId}`, user);
     }
 }
