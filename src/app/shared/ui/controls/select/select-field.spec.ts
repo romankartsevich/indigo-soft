@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { SelectField } from './select-field';
 
-describe('Dropdown', () => {
+describe('SelectField', () => {
     let fixture: ComponentFixture<SelectField>;
 
     beforeEach(async () => {
