@@ -8,8 +8,8 @@ import {
     MatDialogTitle,
 } from '@angular/material/dialog';
 import { UserForm } from '../user-form/user-form';
-import { User, UserFormGroup, UserFormValue } from '../../models';
-import { UserFormFactory } from '../../forms/user-form-factory';
+import { User, UserFormGroup, UserFormValue } from '../../types';
+import { UserFormFactoryService } from '../../forms/user-form-factory.service';
 import { UsersFacadeService } from '../../services';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { filter, map, Observable } from 'rxjs';
@@ -18,7 +18,7 @@ import { DialogWarning } from '../../../../shared';
 @Component({
     selector: 'app-user-dialog',
     imports: [MatDialogContent, MatDialogActions, UserForm, MatDialogTitle],
-    providers: [UserFormFactory],
+    providers: [UserFormFactoryService],
     changeDetection: ChangeDetectionStrategy.OnPush,
     templateUrl: './user-dialog.html',
     styleUrl: './user-dialog.scss',
@@ -34,7 +34,7 @@ export class UserDialog {
     private readonly destroyRef = inject(DestroyRef);
     private readonly matDialog = inject(MatDialog);
     private readonly matDialogRef = inject(MatDialogRef);
-    private readonly userFormFactory = inject(UserFormFactory);
+    private readonly userFormFactory = inject(UserFormFactoryService);
 
     constructor() {
         this.createForm(this.user);

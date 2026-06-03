@@ -13,8 +13,8 @@ import { FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
         },
     ],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    templateUrl: './input-field.component.html',
-    styleUrl: './input-field.component.scss',
+    templateUrl: './input-field.html',
+    styleUrl: './input-field.scss',
 })
 export class InputField extends BaseValueAccessor<string | number> {
     public placeholder = input<string | number>('');

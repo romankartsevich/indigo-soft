@@ -1,5 +1,5 @@
 import { Injectable, signal } from '@angular/core';
-import { User, Users } from '../models';
+import { User, Users } from '../types';
 
 @Injectable({
     providedIn: 'root',

@@ -1,5 +1,5 @@
 import { UserValidators } from './validators/user-validators';
-import { UserFormValue } from '../models';
+import { UserFormValue } from '../types';
 
 export const USER_VALIDATION_MESSAGES: Record<keyof UserFormValue, Record<string, string>> = {
     name: {

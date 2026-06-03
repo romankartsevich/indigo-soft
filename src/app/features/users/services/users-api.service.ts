@@ -1,9 +1,8 @@
 import { inject, Injectable } from '@angular/core';
-import { User, UserDTO, UserFormValue, UsersDTO } from '../models';
+import { User, UserDTO, UserDTOUpdate, UsersDTO } from '../types';
 import { map, Observable } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 import { HttpClient } from '@angular/common/http';
-import { UserDTOUpdate } from '../models';
 
 @Injectable({
     providedIn: 'root',
@@ -17,7 +16,9 @@ export class UsersApiService {
         return this.http
             .get<{
                 users: UsersDTO;
-            }>(`${this.API_URL}`, { params: { limit: 100, select: 'firstName,lastName,age,email,role' }})
+            }>(`${this.API_URL}`, {
+                params: { limit: 100, select: 'firstName,lastName,age,email,role' },
+            })
             .pipe(map(({ users }) => users));
     }
 

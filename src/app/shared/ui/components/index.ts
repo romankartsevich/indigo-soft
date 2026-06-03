@@ -1,0 +1,1 @@
+export { DialogWarning } from './dialog-warning/dialog-warning'

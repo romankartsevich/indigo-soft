@@ -6,7 +6,7 @@ import {
     output,
     TemplateRef,
 } from '@angular/core';
-import { User, Users } from '../../models';
+import { User, Users } from '../../types';
 import { NgTemplateOutlet } from '@angular/common';
 
 export interface UserCardTemplate {

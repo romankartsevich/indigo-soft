@@ -1,8 +1,9 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
-import { UserFormGroup, userRoleOptions } from '../../models';
-import { SelectField, InputField } from '../../../../shared';
+import { UserFormGroup } from '../../types';
+import { InputField, SelectField } from '../../../../shared';
 import { ReactiveFormsModule } from '@angular/forms';
 import { USER_VALIDATION_MESSAGES } from '../../forms/user-validation-messages';
+import { userRoleOptions } from '../../constants';
 
 @Component({
     selector: 'app-user-form',

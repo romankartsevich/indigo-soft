@@ -2,15 +2,8 @@ import { inject, Injectable } from '@angular/core';
 import { UsersApiService } from './users-api.service';
 import { UsersStoreService } from './users-store.service';
 import { catchError, EMPTY, finalize, map, Observable, tap } from 'rxjs';
-import {
-    User,
-    UserDTO,
-    UserDTOUpdate,
-    UserFormValue,
-    UserRole,
-    userRoleLabels,
-    Users,
-} from '../models';
+import { User, UserDTO, UserDTOUpdate, UserFormValue, UserRole, Users } from '../types';
+import { userRoleLabels } from '../constants';
 
 @Injectable({
     providedIn: 'root',
@@ -57,7 +50,7 @@ export class UsersFacadeService {
     }
 
     private mapFormValueToDTO({ name, role, ...rest }: UserFormValue): UserDTOUpdate {
-        const [firstName, lastName] = name.split(' ');
+        const [firstName, lastName] = name.trim().split(/\s+/);
 
         return {
             firstName,

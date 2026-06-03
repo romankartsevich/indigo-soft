@@ -1,2 +1,2 @@
-export { InputField } from "./input/input-field.component";
-export { SelectField } from "./select/select-field.component";
+export { InputField } from './input/input-field';
+export { SelectField } from './select/select-field';

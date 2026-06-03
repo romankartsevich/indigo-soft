@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
-import { User } from '../../models';
+import { User } from '../../types';
 
 @Component({
     selector: 'app-user-card',

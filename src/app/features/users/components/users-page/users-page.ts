@@ -10,12 +10,13 @@ import {
 import { UsersFacadeService } from '../../services';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { UserList } from '../user-list/user-list';
-import { User, UserRole, userRoleOptions } from '../../models';
+import { User, UserRole } from '../../types';
 import { MatDialog } from '@angular/material/dialog';
 import { UserDialog } from '../user-dialog/user-dialog';
-import { SelectField, UrlSyncService } from '../../../../shared';
+import { SelectField, SelectOption, UrlSyncService } from '../../../../shared';
 import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { UserCard } from '../user-card/user-card';
+import { userRoleOptions } from '../../constants';
 
 @Component({
     selector: 'app-users-page',
@@ -27,15 +28,18 @@ import { UserCard } from '../user-card/user-card';
 })
 export class UsersPage implements OnInit {
     protected readonly filterGroup: FormGroup;
-    protected readonly filterUserRoles = [{ value: null, label: 'All' }, ...userRoleOptions];
-    protected readonly usersFacade = inject(UsersFacadeService);
+    protected readonly filterUserRoles: Array<SelectOption<UserRole | null>> = [
+        { value: null, label: 'All' },
+        ...userRoleOptions,
+    ];
+    protected readonly usersFacadeService = inject(UsersFacadeService);
     private readonly urlSyncService = inject(UrlSyncService);
     private readonly matDialog = inject(MatDialog);
     private readonly destroyRef = inject(DestroyRef);
     private readonly fb = inject(FormBuilder);
     private readonly userFilter: Signal<{ role: UserRole | null }>;
     protected readonly filteredUsers = computed(() => {
-        const users = this.usersFacade.users();
+        const users = this.usersFacadeService.users();
         const userRoleFilter = this.userFilter().role;
 
         return users.filter(({ role }) => userRoleFilter === null || role === userRoleFilter);
@@ -60,7 +64,7 @@ export class UsersPage implements OnInit {
     }
 
     private initUserList(): void {
-        this.usersFacade.fetchUsers().pipe(takeUntilDestroyed(this.destroyRef)).subscribe();
+        this.usersFacadeService.fetchUsers().pipe(takeUntilDestroyed(this.destroyRef)).subscribe();
     }
 
     private syncFilterWithQueryParams(): void {

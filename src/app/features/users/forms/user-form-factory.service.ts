@@ -1,11 +1,11 @@
 import { FormBuilder } from '@angular/forms';
 import { UserValidators } from './validators/user-validators';
-import { UserFormGroup, UserFormValue, UserRole } from '../models';
+import { UserFormGroup, UserFormValue, UserRole } from '../types';
 import { inject, Injectable } from '@angular/core';
 import { isSameObjectsValue } from '../../../shared';
 
 @Injectable()
-export class UserFormFactory {
+export class UserFormFactoryService {
     private readonly fb = inject(FormBuilder);
     private readonly formKeys: Array<keyof UserFormValue> = ['name', 'email', 'age', 'role'];
 

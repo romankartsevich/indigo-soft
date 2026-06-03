@@ -1,6 +1,7 @@
-import { UserRole, userRoleLabels } from "./user-roles";
+import { UserRole } from './user-roles';
+import { type UserRoleLabel } from '../constants';
 
-// get model from DummyJSON
+// took model from DummyJSON
 export interface UserDTO {
     id: number;
     firstName: string;
@@ -18,7 +19,7 @@ export interface User {
     email: string;
     age: number;
     role: UserRole;
-    roleLabel: typeof userRoleLabels[keyof typeof userRoleLabels];
+    roleLabel: UserRoleLabel;
 }
 
 export type Users = Array<User>;
