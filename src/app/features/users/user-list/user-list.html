@@ -1,6 +1,6 @@
 <div class="user-list__container">
     @for (user of users(); track user.id) {
-      <ng-container [ngTemplateOutlet]="userCardTml" [ngTemplateOutletContext]="{ user: user }"></ng-container>
+        <ng-container [ngTemplateOutlet]="userCardTml" [ngTemplateOutletContext]="{ user: user }"></ng-container>
     }
 </div>
 

@@ -17,5 +17,5 @@ import { BaseValueAccessor } from '../base-value-accessor';
     styleUrl: './dropdown.scss',
 })
 export class Dropdown extends BaseValueAccessor<string | number> {
-    public options = input<Array<{ value: string | number; label: string }>>([]);
+    public options = input<Array<{ value: string | number | null; label: string }>>([]);
 }

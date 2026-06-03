@@ -21,7 +21,7 @@ import { UserFormFactory } from '../forms/user-form-factory';
 import { UsersFacadeService } from '../services';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { filter, map, Observable } from 'rxjs';
-import { DialogWarning } from '../../../shared/ui/components/dialog-warning/dialog-warning';
+import { DialogWarning } from '../../../shared';
 
 @Component({
     selector: 'app-user-dialog',
