@@ -1,12 +1,4 @@
-import {
-    ChangeDetectionStrategy,
-    Component,
-    DestroyRef,
-    inject,
-    Injector,
-    OnInit,
-    Signal,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, inject, Signal } from '@angular/core';
 import {
     MAT_DIALOG_DATA,
     MatDialog,
@@ -39,7 +31,6 @@ export class UserDialog {
 
     protected isDirtyForm!: Signal<boolean>;
 
-    private readonly injector = inject(Injector);
     private readonly destroyRef = inject(DestroyRef);
     private readonly matDialog = inject(MatDialog);
     private readonly matDialogRef = inject(MatDialogRef);

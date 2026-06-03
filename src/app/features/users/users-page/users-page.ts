@@ -15,10 +15,11 @@ import { MatDialog } from '@angular/material/dialog';
 import { UserDialog } from '../user-dialog/user-dialog';
 import { SelectField, UrlSyncService } from '../../../shared';
 import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { UserCard } from '../user-card/user-card';
 
 @Component({
     selector: 'app-users-page',
-    imports: [UserList, SelectField, ReactiveFormsModule],
+    imports: [UserList, SelectField, ReactiveFormsModule, UserCard],
     providers: [UrlSyncService],
     changeDetection: ChangeDetectionStrategy.OnPush,
     templateUrl: './users-page.html',

@@ -8,5 +8,10 @@
                   [options]="filterUserRoles">
     </app-select-field>
     <app-user-list [users]="filteredUsers()" (edit)="editUser($event)">
+        <ng-template #userCard let-user let-editUser="editUser">
+            <app-user-card [user]="user"
+                           (edit)="editUser(user)">
+            </app-user-card>
+        </ng-template>
     </app-user-list>
 }

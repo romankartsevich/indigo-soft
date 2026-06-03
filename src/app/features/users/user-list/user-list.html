@@ -1,11 +1,18 @@
 <div class="user-list__container">
     @for (user of users(); track user.id) {
-        <ng-container [ngTemplateOutlet]="userCardTml" [ngTemplateOutletContext]="{ user: user }"></ng-container>
+        @let template = cardTemplate() ?? defaultUserCardTml;
+
+        <ng-container [ngTemplateOutlet]="template"
+                      [ngTemplateOutletContext]="{ $implicit: user, editUser: editUser }"></ng-container>
     }
 </div>
 
-<ng-template #userCardTml let-user="user">
-    <app-user-card [user]="user"
-                   (edit)="editUser(user)">
-    </app-user-card>
+<ng-template #defaultUserCardTml let-user let-editUser="editUser">
+    <div class="default-user-card">
+        <div class="default-user-card__name">{{ user.name }}</div>
+        <div class="default-user-card__age">{{ user.age }} y/o</div>
+        <div class="default-user-card__email">{{ user.email }}</div>
+        <div class="default-user-card__role">{{ user.roleLabel }}</div>
+        <button class="default-user-card__action" (click)="editUser(user)">Edit</button>
+    </div>
 </ng-template>
