@@ -8,5 +8,5 @@
 </div>
 
 <ng-template #defaultUserCardTpl let-user let-editUser="editUser">
-    <app-user-card [user]="user" (edit)="editUser()"></app-user-card>
+    <app-user-card [user]="user" (edit)="editUser(user)"></app-user-card>
 </ng-template>
