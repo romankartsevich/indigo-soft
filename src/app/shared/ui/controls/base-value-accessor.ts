@@ -11,7 +11,7 @@ export abstract class BaseValueAccessor<T> implements ControlValueAccessor, OnIn
     readonly disabled = signal<boolean>(false);
     readonly errorMessages = input<Record<string, string> | null>(null);
 
-    public ngControl: NgControl | null = null;
+    protected ngControl: NgControl | null = null;
     private readonly injector = inject(Injector);
 
     get required(): boolean {

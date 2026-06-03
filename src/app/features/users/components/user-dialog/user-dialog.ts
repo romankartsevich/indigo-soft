@@ -65,10 +65,6 @@ export class UserDialog {
         }
     }
 
-    protected reset(): void {
-        this.form.reset();
-    }
-
     private initDirtyFormSignal(): void {
         const initFormValue = this.form.getRawValue();
 
