@@ -2,7 +2,7 @@ import { UserRole, userRoleLabels } from "./user-roles";
 
 // get model from DummyJSON
 export interface UserDTO {
-    id: string;
+    id: number;
     firstName: string;
     lastName: string;
     age: number;

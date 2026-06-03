@@ -17,7 +17,7 @@ export class UsersApiService {
         return this.http
             .get<{
                 users: UsersDTO;
-            }>(`${this.API_URL}?limit=100&select=firstName,lastName,age,email,role`)
+            }>(`${this.API_URL}`, { params: { limit: 100, select: 'firstName,lastName,age,email,role' }})
             .pipe(map(({ users }) => users));
     }
 

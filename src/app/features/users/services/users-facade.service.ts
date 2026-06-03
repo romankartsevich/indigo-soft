@@ -67,10 +67,11 @@ export class UsersFacadeService {
         };
     }
 
-    private mapFromDTO({ firstName, lastName, role, ...rest }: UserDTO): User {
+    private mapFromDTO({ firstName, lastName, role, id, ...rest }: UserDTO): User {
         const mappedRole = this.mapFromRoleDTO(role);
 
         return {
+            id: String(id),
             name: `${firstName} ${lastName}`,
             role: mappedRole,
             roleLabel: userRoleLabels[mappedRole],
