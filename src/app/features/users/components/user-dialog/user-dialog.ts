@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, inject, Signal } from '@angular/core';
+import {
+    ChangeDetectionStrategy,
+    Component,
+    DestroyRef,
+    inject,
+    signal,
+    Signal,
+} from '@angular/core';
 import {
     MAT_DIALOG_DATA,
     MatDialog,
@@ -30,6 +37,7 @@ export class UserDialog {
     protected readonly usersFacadeService = inject(UsersFacadeService);
 
     protected isDirtyForm!: Signal<boolean>;
+    protected error = signal<string | null>(null);
 
     private readonly destroyRef = inject(DestroyRef);
     private readonly matDialog = inject(MatDialog);
@@ -75,10 +83,15 @@ export class UserDialog {
     }
 
     private updateUser(userFormValue: UserFormValue): void {
+        this.error.set(null);
+
         this.usersFacadeService
             .updateUser(this.user.id, userFormValue)
             .pipe(takeUntilDestroyed(this.destroyRef))
-            .subscribe(() => this.closeDialog());
+            .subscribe({
+                next: () => this.closeDialog(),
+                error: () => this.error.set(`Can't update user`),
+            });
     }
 
     private createForm(user: User): void {

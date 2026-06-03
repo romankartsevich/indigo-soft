@@ -1,6 +1,12 @@
 <h2 mat-dialog-title>Edit user - {{ user.name }}</h2>
 <mat-dialog-content>
     <app-user-form [form]="form" (submit)="submit()"></app-user-form>
+
+    @if (error()) {
+        <div class="error">
+            {{ error() }}
+        </div>
+    }
 </mat-dialog-content>
 <mat-dialog-actions>
     @let isUpdating = usersFacadeService.updating();

@@ -1,7 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { UsersApiService } from './users-api.service';
 import { UsersStoreService } from './users-store.service';
-import { catchError, EMPTY, finalize, map, Observable, tap } from 'rxjs';
+import { finalize, map, Observable, tap } from 'rxjs';
 import { User, UserDTO, UserDTOUpdate, UserFormValue, UserRole, Users } from '../types';
 import { userRoleLabels } from '../constants';
 
@@ -13,7 +13,6 @@ export class UsersFacadeService {
     private readonly usersStore = inject(UsersStoreService);
 
     readonly users = this.usersStore.users;
-    readonly error = this.usersStore.error;
     readonly loading = this.usersStore.loading;
     readonly updating = this.usersStore.updating;
 
@@ -23,11 +22,6 @@ export class UsersFacadeService {
         return this.usersApi.getUsers().pipe(
             map((usersDto) => usersDto.map((user) => this.mapFromDTO(user))),
             finalize(() => this.usersStore.setLoading(false)),
-            catchError((error: string) => {
-                this.usersStore.setError(error);
-
-                return EMPTY;
-            }),
             tap((users) => this.usersStore.setUsers(users)),
         );
     }
@@ -40,11 +34,6 @@ export class UsersFacadeService {
         return this.usersApi.updateUser(userId, userFormDTO).pipe(
             map((user) => this.mapFromDTO(user)),
             tap((updatedUser) => this.usersStore.updateUser(updatedUser)),
-            catchError((error: string) => {
-                this.usersStore.setError(error);
-
-                return EMPTY;
-            }),
             finalize(() => this.usersStore.setUpdating(false)),
         );
     }

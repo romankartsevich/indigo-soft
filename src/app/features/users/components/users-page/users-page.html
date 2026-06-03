@@ -1,11 +1,13 @@
 @if (usersFacadeService.loading()) {
     Loading...
+} @else if (error()) {
+    <div class="error">{{ error() }}</div>
 } @else {
     <app-select-field id="user-role"
-                  type="select"
-                  label="Filter by role"
-                  [formControl]="filterControl"
-                  [options]="filterUserRoles">
+                      type="select"
+                      label="Filter by role"
+                      [formControl]="filterControl"
+                      [options]="filterUserRoles">
     </app-select-field>
     <app-user-list [users]="filteredUsers()" (edit)="editUser($event)">
         <ng-template #userCard let-user let-editUser="editUser">

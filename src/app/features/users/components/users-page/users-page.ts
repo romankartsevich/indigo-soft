@@ -5,6 +5,7 @@ import {
     DestroyRef,
     inject,
     OnInit,
+    signal,
     Signal,
 } from '@angular/core';
 import { UsersFacadeService } from '../../services';
@@ -33,6 +34,7 @@ export class UsersPage implements OnInit {
         ...userRoleOptions,
     ];
     protected readonly usersFacadeService = inject(UsersFacadeService);
+    protected error = signal<string | null>(null);
     private readonly urlSyncService = inject(UrlSyncService);
     private readonly matDialog = inject(MatDialog);
     private readonly destroyRef = inject(DestroyRef);
@@ -64,7 +66,13 @@ export class UsersPage implements OnInit {
     }
 
     private initUserList(): void {
-        this.usersFacadeService.fetchUsers().pipe(takeUntilDestroyed(this.destroyRef)).subscribe();
+        this.error.set(null);
+        this.usersFacadeService
+            .fetchUsers()
+            .pipe(takeUntilDestroyed(this.destroyRef))
+            .subscribe({
+                error: () => this.error.set(`Can't fetch user list`),
+            });
     }
 
     private syncFilterWithQueryParams(): void {
