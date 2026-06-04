@@ -2,6 +2,11 @@
 	margin-right: auto;
 }
 
+.update-error {
+	color: var(--input-error-color);
+	padding: var(--spacing-sm);
+}
+
 mat-dialog-actions {
-	gap: 10px;
+	gap: var(--spacing-sm);
 }

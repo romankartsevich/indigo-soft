@@ -1,20 +1,22 @@
-@if (loading()) {
-    Loading...
-} @else if (error()) {
-    <div class="error">{{ error() }}</div>
-    <button (click)="loadUsers()">Retry</button>
-} @else {
-    <app-select-field id="user-role"
-                      type="select"
-                      label="Filter by role"
-                      [formControl]="filterControl"
-                      [options]="filterUserRoles">
-    </app-select-field>
-    <app-user-list [users]="filteredUsers()" (edit)="editUser($event)">
-        <ng-template #userCard let-user let-editUser="editUser">
-            <app-user-card [user]="user"
-                           (edit)="editUser(user)">
-            </app-user-card>
-        </ng-template>
-    </app-user-list>
-}
+<div class="page">
+    @if (loading()) {
+        Loading...
+    } @else if (error()) {
+        <div class="error">{{ error() }}</div>
+        <button (click)="loadUsers()">Retry</button>
+    } @else {
+        <app-select-field id="user-role"
+                          type="select"
+                          label="Filter by role"
+                          [formControl]="filterControl"
+                          [options]="filterUserRoles">
+        </app-select-field>
+        <app-user-list [users]="filteredUsers()" (edit)="editUser($event)">
+            <ng-template #userCard let-user let-editUser="editUser">
+                <app-user-card [user]="user"
+                               (edit)="editUser(user)">
+                </app-user-card>
+            </ng-template>
+        </app-user-list>
+    }
+</div>

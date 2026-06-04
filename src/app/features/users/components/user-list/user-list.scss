@@ -1,5 +1,10 @@
+:host {
+	overflow: auto;
+}
+
 .user-list {
 	display: flex;
 	flex-direction: column;
-	gap: 10px;
+	gap: var(--spacing-sm);
+	height: 100%;
 }

@@ -1,6 +1,15 @@
 :host {
 	display: flex;
+	justify-content: center;
+	height: 100%;
+}
+
+.page {
+	display: flex;
 	flex-direction: column;
-	gap: 10px;
-	padding: 10px;
+	gap: var(--spacing-sm);
+	padding: var(--spacing-sm);
+	height: 100%;
+	width: 500px;
+	box-sizing: border-box;
 }

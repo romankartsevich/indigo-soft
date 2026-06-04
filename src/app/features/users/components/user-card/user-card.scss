@@ -1,25 +1,42 @@
 .user-card {
 	display: flex;
-	flex-direction: row;
 	align-items: baseline;
-	gap: 10px;
+	gap: var(--spacing-md);
+	padding: var(--spacing-md);
+	border: 1px solid var(--card-border);
+	background-color: var(--card-bg);
+	border-radius: var(--form-field-radius);
 
-	padding: 10px;
-	border: 1px solid #d0c2b2;
-	background-color: antiquewhite;
-	border-radius: 5px;
+	&__row {
+		display: flex;
+		flex-direction: row;
+		gap: var(--spacing-md);
+		align-items: baseline;
+	}
+
+	&__col {
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-sm);
+	}
+
+	&__name {
+		font-size: 20px;
+		margin-bottom: var(--spacing-md);
+	}
 
 	&__role {
 		padding: 4px 8px;
-		background-color: #e3cfae;
-		border-radius: 4px;
+		background-color: var(--card-role-bg);
+		border-radius: var(--form-field-radius);
+		width: fit-content;
 	}
 
 	&__actions {
 		display: flex;
 		flex-grow: 1;
 		justify-content: end;
-		gap: 4px;
+		gap: var(--spacing-md);
 	}
 
 	&__action {

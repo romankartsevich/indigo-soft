@@ -1,0 +1,24 @@
+.input-container {
+	&.error {
+		input {
+			border: 1px solid var(--input-error-color);
+		}
+
+		label, .error-message {
+			color: var(--input-error-color);
+		}
+	}
+
+	background-color: var(--form-field-bg);
+	border-radius: var(--form-field-radius);
+	border: 1px solid var(--form-field-border);
+	padding: var(--spacing-sm);
+
+	label {
+		margin-right: var(--spacing-sm);
+	}
+
+	.error-message {
+		color: var(--input-error-color);
+	}
+}
