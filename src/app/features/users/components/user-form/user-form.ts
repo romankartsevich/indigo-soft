@@ -14,7 +14,6 @@ import { userRoleOptions } from '../../constants';
 })
 export class UserForm {
     readonly form = input.required<UserFormGroup>();
-    readonly submit = output<void>();
 
     protected userErrorMessages = USER_VALIDATION_MESSAGES;
 

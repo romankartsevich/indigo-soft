@@ -1,5 +1,5 @@
 @if (form()) {
-    <form class="user-form" [formGroup]="form()" (ngSubmit)="submit.emit()">
+    <form class="user-form" [formGroup]="form()">
         <app-input-field id="user-name"
                          type="text"
                          label="Name"

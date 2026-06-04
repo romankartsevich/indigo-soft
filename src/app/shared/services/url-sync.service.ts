@@ -1,6 +1,6 @@
 import { FormGroup } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
-import { debounceTime, distinctUntilChanged, filter, map, merge, Observable, tap } from 'rxjs';
+import { ActivatedRoute, Params, Router } from '@angular/router';
+import { debounceTime, filter, map, merge, Observable, switchMap, tap } from 'rxjs';
 import { inject, Injectable } from '@angular/core';
 
 type ParserMap<T> = {
@@ -18,29 +18,15 @@ export class UrlSyncService {
 
     private syncForm<T>(form: FormGroup, parsers?: ParserMap<T>): Observable<void> {
         return this.route.queryParams.pipe(
-            map((params) => {
-                if (parsers) {
-                    return Object.keys(params).reduce((acc, key) => {
-                        const parser = parsers[key as keyof T];
-
-                        return {
-                            ...acc,
-                            [key as keyof T]: parser ? parser(params[key]) : params[key],
-                        };
-                    }, {} as Partial<T>);
-                }
-
-                return params;
-            }),
+            map((params) => (parsers ? this.parseQueryParams(params, parsers) : params)),
             filter((params) => !this.isSameParams(params, form.getRawValue())),
-            tap((params) => form.patchValue(params)),
+            tap((params) => form.patchValue(params, { emitEvent: false })),
             map(() => void 0),
         );
     }
 
     private syncQueryParam(form: FormGroup): Observable<void> {
         return form.valueChanges.pipe(
-            distinctUntilChanged(),
             debounceTime(100),
             tap((value) => this.router.navigate([], {
                 replaceUrl: true,
@@ -50,6 +36,17 @@ export class UrlSyncService {
             })),
             map(() => void 0),
         );
+    }
+
+    private parseQueryParams<T>(value: Params, parsers: ParserMap<T>): Partial<T> {
+        return Object.keys(value).reduce((acc, key) => {
+            const parser = parsers[key as keyof T];
+
+            return {
+                ...acc,
+                [key as keyof T]: parser ? parser(value[key]) : value[key],
+            };
+        }, {} as Partial<T>);
     }
 
     private isSameParams(
