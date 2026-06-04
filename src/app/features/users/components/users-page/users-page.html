@@ -6,7 +6,7 @@
         <button (click)="loadUsers()">Retry</button>
     } @else {
         <app-select-field id="user-role"
-                          type="select"
+                          type="number"
                           label="Filter by role"
                           [formControl]="filterControl"
                           [options]="filterUserRoles">

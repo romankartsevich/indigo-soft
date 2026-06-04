@@ -63,10 +63,18 @@ export abstract class BaseValueAccessor<T> implements ControlValueAccessor, OnIn
 
     onInput(event: Event): void {
         const value = (event.target as HTMLInputElement).value;
-        const convertedValue = this.type() === 'number' ? Number(value) : value;
+        const convertedValue = this.convertValue(value);
 
         this.value.set(convertedValue as T);
         this.onChange(convertedValue as T);
+    }
+
+    private convertValue(value: string): string | number | null {
+        if (value === 'null') {
+            return null;
+        }
+
+        return this.type() === 'number' ? Number(value) : value;
     }
 
     protected onChange: (value: T | null) => void = () => {};

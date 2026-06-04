@@ -88,6 +88,10 @@ export class UsersPage implements OnInit {
     private syncFilterWithQueryParams(): void {
         const parsers = {
             role: (value: string) => {
+                if (value === 'null') {
+                    return null;
+                }
+
                 const convertedValue = Number(value);
 
                 return isNaN(convertedValue) ? null : convertedValue;
